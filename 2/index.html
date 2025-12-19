@@ -13,36 +13,6 @@
 })();
 </script>
 
-  <script>
-// === BACKREDIRECT APENAS NO FRONT ===
-
-// URL do seu checkout próprio com valor 12,90
-const BACK_REDIRECT = "../checkout?up=0";
-
-(function() {
-    const params = new URLSearchParams(location.search);
-    const up = params.get("up");
-
-    // Se tiver "up", não é front → não ativa
-    const isFront = !up;
-
-    if (!isFront) return;
-
-    // Evita voltar para a página anterior
-    history.pushState(null, "", location.href);
-    window.onpopstate = function () {
-        location.href = BACK_REDIRECT;
-    };
-
-    // Intercepta tentativa de fechar/voltar
-    window.addEventListener("beforeunload", function (e) {
-        e.preventDefault();
-        e.returnValue = "";
-    });
-})();
-</script>
-
-
   <link rel="stylesheet" href="css/style.css">
   <title>TikTok Bônus</title>
 </head>
